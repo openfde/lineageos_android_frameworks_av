@@ -291,6 +291,12 @@ media_status_t
 AImageReader::init() {
     mHalUsage = AHardwareBuffer_convertToGrallocUsageBits(mUsage);
 
+    // add for hybris
+    if (mHalUsage & (GRALLOC_USAGE_HW_RENDER | GRALLOC_USAGE_HW_COMPOSER)) {
+        mHalUsage |= GRALLOC_USAGE_PRIVATE_1;
+    }
+    // end for hybris
+
     sp<IGraphicBufferProducer> gbProducer;
     sp<IGraphicBufferConsumer> gbConsumer;
     BufferQueue::createBufferQueue(&gbProducer, &gbConsumer);
